@@ -97,12 +97,12 @@ media/                 少量示例视频（RM 被骗 / 只是梦画错）
 ## 复现
 
 1. 按 RLinf 文档安装（commit `837bbd13`），下载上面三个模型。
-2. 在 `scripts/common.py` 和 `env.sh` 里把 `$PROJ` 指到你的工作目录。
+2. 参照 `scripts/env.example.sh` 设置环境变量，`$PROJ` 指到你的工作目录（脚本里的路径都写成了 `$PROJ/...`）；改过的 RLinf 配置在 `configs/`，说明见 `configs/README.md`。
 3. 流程（每一步对应的脚本和输入输出见 `scripts/INDEX.md` 与 `docs/02_experiments.md`）：
    - 渲染 LIBERO 起始帧 → 在 Wan 里从这些起始帧生成梦 → 在 LIBERO 里回放梦里的动作 → 用 RM 给回放的真实画面打分（BoN 部分）；
    - 用 RLinf 的 GRPO 在 Wan 里训练（单任务、LoRA）→ 对每个 checkpoint 做梦、回放、闭环三种评测；
    - 分析脚本 `a0x` 读评测结果，`make_figs.py` 画图。
-4. 只想重画图：`results/` 里的小文件已经足够，`python scripts/make_figs.py --root .`（训练曲线在 `results/train_curves/`）。
+4. 只想重画图：`results/` 里的小文件已经足够，在仓库根目录运行 `python scripts/make_figs.py --videos media/e31_s080`（训练曲线读 `results/train_curves/`，图输出到 `results/figs_final/`）。
 
 几个容易踩的坑（详见 [docs/04_detours.md](docs/04_detours.md)）：Wan-Object 仓库里的起始帧其实是 LIBERO-Spatial 的；RM 的输出在代码里被四舍五入成 0/1；评测时夹爪初始是张开还是半闭会让成功率差 0.1；闭环评测默认是 1.6 温度采样。
 
