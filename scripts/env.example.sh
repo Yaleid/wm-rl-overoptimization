@@ -1,0 +1,14 @@
+export PROJ=$PROJ
+export HF_HOME=$PROJ/cache/hf
+export UV_CACHE_DIR=$PROJ/cache/uv
+export PIP_CACHE_DIR=$PROJ/cache/pip
+export RAY_TMPDIR=/tmp/ray_$USER
+export PATH=$HOME/.local/bin:$PATH
+export UV_LINK_MODE=copy
+export PYTHONPATH=$PROJ/RLinf:$PYTHONPATH
+export EMBODIED_PATH=$PROJ/RLinf/examples/embodiment
+export MUJOCO_GL=egl
+export PYOPENGL_PLATFORM=egl
+export EMBODIED_PATH=$PROJ/RLinf/examples/embodiment
+export MUJOCO_GL=egl
+export PYOPENGL_PLATFORM=egl

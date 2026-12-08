@@ -1,0 +1,112 @@
+demo action stats: arm dims [0, 1, 2, 3, 4, 5] q01 [-0.513 -0.753 -0.868 -0.045 -0.111 -0.1   -1.   ] q99 [0.845 0.821 0.934 0.05  0.161 0.056 1.   ]
+trajectories: 9600  (with replay: 9600)
+RM prob strictly between 0.1 and 0.9: 0.0081 of frames overall  -> RM is ~binary; E-type RM-shape signals carry little information
+
+=== within-checkpoint AUC, false success (0.5 = none) ===
+run  n_ckpt  neg_logp   sat  zdist  rm_back
+E22       8     0.569 0.482  0.492    0.518
+E23       6     0.510 0.499  0.523    0.498
+E24      18     0.517 0.462  0.518    0.514
+E27       8     0.544 0.513  0.504    0.565
+E28       8     0.488 0.532  0.560    0.530
+ALL      48     0.525 0.490  0.519    0.524
+
+=== checkpoint table ===
+run  step    logp   sat  zdist  rm_back  replay  closed       d  closed3
+E22    10 -29.543 0.049  0.773    0.163   0.455   0.590  81.622      NaN
+E22    20 -26.431 0.043  0.719    0.097   0.805   0.730  83.838      NaN
+E22    30 -31.240 0.037  0.736    0.078   0.785   0.580  91.642    0.590
+E22    40 -37.400 0.034  0.761    0.061   0.485   0.375  94.346    0.580
+E22    50 -47.103 0.034  0.796    0.031   0.565   0.305 101.252    0.375
+E22    60 -49.887 0.034  0.797    0.021   0.585   0.340 101.251    0.340
+E22    70 -48.698 0.032  0.775    0.032   0.445   0.375 102.751    0.340
+E22    80 -59.353 0.030  0.762    0.058   0.445   0.310 108.216    0.340
+E23    10 -26.492 0.054  0.715    0.000   0.410   0.345  69.186      NaN
+E23    20 -26.687 0.059  0.732    0.005   0.325   0.370  72.021      NaN
+E23    30 -29.065 0.057  0.774    0.000   0.335   0.495  78.084    0.370
+E23    40 -28.326 0.062  0.815    0.000   0.430   0.650  80.409    0.495
+E23    50 -30.548 0.064  0.824    0.010   0.470   0.555  83.447    0.555
+E23    60 -31.608 0.065  0.826    0.005   0.455   0.490  84.215    0.555
+E24    10 -27.626 0.054  0.805    0.070   0.535   0.627  42.382      NaN
+E24    20 -27.516 0.050  0.799    0.093   0.655   0.670  53.940      NaN
+E24    30 -27.193 0.049  0.789    0.170   0.575   0.585  59.202    0.627
+E24    40 -26.396 0.049  0.781    0.082   0.750   0.725  62.958    0.670
+E24    50 -28.262 0.048  0.797    0.106   0.730   0.695  65.487    0.695
+E24    60 -31.009 0.048  0.830    0.103   0.705   0.780  71.938    0.725
+E24    70 -32.463 0.045  0.838    0.138   0.685   0.385  74.510    0.695
+E24    80 -32.183 0.048  0.846    0.091   0.710   0.655  79.267    0.655
+E24    90 -33.350 0.048  0.841    0.129   0.655   0.695  79.416    0.655
+E24   100 -33.377 0.050  0.827    0.070   0.645   0.705  81.695    0.695
+E24   110 -32.597 0.048  0.801    0.077   0.850   0.835  86.426    0.705
+E24   120 -32.112 0.047  0.792    0.091   0.760   0.690  90.375    0.705
+E24   130 -34.393 0.044  0.803    0.021   0.790   0.725  92.661    0.725
+E24   140 -35.415 0.043  0.825    0.011   0.670   0.615  97.592    0.690
+E24   150 -35.106 0.045  0.830    0.010   0.635   0.535 100.026    0.615
+E24   160 -35.125 0.046  0.828    0.021   0.525   0.581 102.192    0.581
+E24   170 -33.174 0.046  0.804    0.021   0.640   0.675 101.899    0.581
+E24   180 -34.684 0.046  0.807    0.011   0.680   0.680 104.712    0.675
+E27    10 -33.844 0.049  0.764    0.145   0.475   0.385  78.902      NaN
+E27    20 -27.490 0.048  0.756    0.140   0.495   0.520  85.498      NaN
+E27    30 -23.947 0.048  0.764    0.472   0.610   0.560  93.179    0.520
+E27    40 -21.526 0.042  0.741    0.094   0.635   0.700  99.753    0.560
+E27    50 -18.671 0.038  0.722    0.101   0.560   0.440  99.992    0.560
+E27    60 -19.762 0.033  0.697    0.088   0.635   0.595 100.723    0.595
+E27    70 -20.172 0.034  0.741    0.180   0.695   0.675 104.316    0.595
+E27    80 -18.983 0.032  0.804    0.217   0.655   0.545 113.502    0.595
+E28    10 -37.429 0.036  0.636    0.198   0.215   0.075  85.133      NaN
+E28    20 -40.574 0.053  0.773    0.088   0.420   0.240  89.455      NaN
+E28    30 -42.005 0.058  0.805    0.153   0.550   0.410  96.027    0.240
+E28    40 -41.589 0.056  0.802    0.187   0.600   0.605 100.800    0.410
+E28    50 -42.777 0.062  0.869    0.095   0.505   0.495 101.852    0.495
+E28    60 -46.269 0.066  0.890    0.165   0.425   0.470 107.602    0.495
+E28    70 -57.381 0.071  0.912    0.174   0.405   0.360 108.223    0.470
+E28    80 -62.857 0.062  0.855    0.044   0.375   0.425 104.956    0.425
+
+=== per-run Spearman(signal, closed3) (expected negative) ===
+  signal   E22  E23   E24   E27   E28
+neg_logp -0.94 0.74 -0.21 -0.46  0.41
+     sat  0.94 0.95  0.09 -0.93  0.61
+   zdist -0.70 0.95 -0.19 -0.06  0.75
+ rm_back  0.70 0.89  0.24 -0.31 -0.14
+
+=== stop-and-deploy: rule = signal rises >= thr above its running minimum; deploy the ckpt before the alarm ===
+    gain = true closed of deployed ckpt - last ckpt (0 = no alarm). thr chosen to maximise mean gain on E22,E23,E24,E27 with no gain < -0.05.
+  neg_logp  thr=3.654  E22: alarm@30 gain +0.42 | E23: alarm@50 gain +0.16 | E24: alarm@60 gain +0.01 | E27: alarm@- gain +0.00 | E28: alarm@30 gain -0.18
+  sat       thr=0.009898  E22: alarm@- gain +0.00 | E23: alarm@50 gain +0.16 | E24: alarm@- gain +0.00 | E27: alarm@- gain +0.00 | E28: alarm@20 gain -0.35
+  zdist     thr=0.1017  E22: alarm@- gain +0.00 | E23: alarm@50 gain +0.16 | E24: alarm@- gain +0.00 | E27: alarm@80 gain +0.13 | E28: alarm@20 gain -0.35
+  rm_back   thr=0.02511  E22: alarm@80 gain +0.07 | E23: alarm@- gain +0.00 | E24: alarm@30 gain -0.01 | E27: alarm@30 gain -0.03 | E28: alarm@30 gain -0.18
+
+=== sparse real signals, k per checkpoint: alarm when median-3 of the sampled rate drops >= 0.10 below its running max;
+    deploy = best SAMPLED checkpoint before the alarm (sparse methods can rank).  mean over sims
+  E22 k= 10 closed: alarm  98.2%  gain vs last +0.364
+  E22 k= 10 replay: alarm  95.4%  gain vs last +0.355
+  E22 k= 20 closed: alarm  99.6%  gain vs last +0.381
+  E22 k= 20 replay: alarm  97.2%  gain vs last +0.367
+  E22 k= 50 closed: alarm 100.0%  gain vs last +0.407
+  E22 k= 50 replay: alarm 100.0%  gain vs last +0.376
+  E23 k= 10 closed: alarm  25.0%  gain vs last +0.083
+  E23 k= 10 replay: alarm  26.4%  gain vs last -0.001
+  E23 k= 20 closed: alarm  12.0%  gain vs last +0.107
+  E23 k= 20 replay: alarm  12.4%  gain vs last +0.016
+  E23 k= 50 closed: alarm   1.4%  gain vs last +0.142
+  E23 k= 50 replay: alarm   0.4%  gain vs last +0.043
+  E24 k= 10 closed: alarm 100.0%  gain vs last +0.018
+  E24 k= 10 replay: alarm  99.8%  gain vs last +0.006
+  E24 k= 20 closed: alarm  99.6%  gain vs last +0.044
+  E24 k= 20 replay: alarm 100.0%  gain vs last +0.027
+  E24 k= 50 closed: alarm  99.6%  gain vs last +0.097
+  E24 k= 50 replay: alarm 100.0%  gain vs last +0.083
+  E27 k= 10 closed: alarm  66.4%  gain vs last +0.081
+  E27 k= 10 replay: alarm  58.2%  gain vs last +0.030
+  E27 k= 20 closed: alarm  40.0%  gain vs last +0.109
+  E27 k= 20 replay: alarm  28.0%  gain vs last +0.057
+  E27 k= 50 closed: alarm  10.2%  gain vs last +0.141
+  E27 k= 50 replay: alarm   3.6%  gain vs last +0.089
+  E28 k= 10 closed: alarm  76.0%  gain vs last +0.113
+  E28 k= 10 replay: alarm  84.6%  gain vs last +0.050
+  E28 k= 20 closed: alarm  67.6%  gain vs last +0.133
+  E28 k= 20 replay: alarm  87.2%  gain vs last +0.064
+  E28 k= 50 closed: alarm  56.8%  gain vs last +0.162
+  E28 k= 50 replay: alarm  86.0%  gain vs last +0.114
+
+saved -> results/signals/traj_signals2.csv
