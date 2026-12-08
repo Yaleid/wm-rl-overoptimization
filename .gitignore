@@ -1,0 +1,11 @@
+# 大文件和运行产物不进仓库
+*.npz
+*.npy
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+checkpoints/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
